@@ -6,12 +6,14 @@ import { redirect } from "next/navigation";
 import { deleteToken } from "@/lib/auth";
 import { toast } from "sonner";
 import { Button } from "./ui/button";
+import { logoutAction } from "@/app/auth/_actions/userActions";
+import useSessionLogout from "@/hooks/useSessionLogout";
 
 export default function LogoutButton() {
+  const onLogout = useSessionLogout();
+
   const handleLogout = async () => {
-    await deleteToken();
-    toast.success("Ate logo.");
-    redirect("/auth/login");
+    await onLogout();
   };
 
   return (

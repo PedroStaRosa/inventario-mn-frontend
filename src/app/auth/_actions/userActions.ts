@@ -1,8 +1,9 @@
 "use server";
-import { setToken } from "@/lib/auth";
+import { deleteToken, setToken } from "@/lib/auth";
 import { getUserFriendlyErrorMessage } from "@/lib/errorHandler";
 import { loginSchema } from "@/schemas/authSchemas";
-import { loginUserService } from "@/services/user/userService";
+import { loginUserService, logoutService } from "@/services/user/userService";
+import { redirect } from "next/navigation";
 
 export async function loginAction(
   prevState: { success: boolean; error: string; redirectTo?: string } | null,
@@ -33,8 +34,7 @@ export async function loginAction(
     if (!response.token) {
       return { success: false, error: "Token não encontrado" };
     }
-
-    await setToken(response.token);
+    await setToken(response.token, response.refreshToken);
 
     return { success: true, error: "", redirectTo: "/dashboard" };
   } catch (error) {
@@ -46,5 +46,18 @@ export async function loginAction(
       };
     }
     return { success: false, error: "Erro ao fazer o login" };
+  }
+}
+
+export async function logoutAction() {
+  try {
+  await logoutService();
+    await deleteToken();
+    return redirect("/auth/login");
+  } catch (error) {
+    if (error instanceof Error) {
+      return { success: false, error: await getUserFriendlyErrorMessage(error.message) };
+    }
+    return { success: false, error: "Erro ao fazer logout" };
   }
 }

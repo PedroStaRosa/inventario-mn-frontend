@@ -1,7 +1,7 @@
 "server-only";
 
 import { apiClient } from "@/lib/apiClient";
-import { getToken } from "@/lib/auth";
+import { getRefreshToken, getToken } from "@/lib/auth";
 import { LoginResponse, UserResponse } from "@/types/auth";
 
 interface LoginUserProps {
@@ -42,5 +42,21 @@ export async function getUserService(): Promise<UserResponse | null> {
       throw error;
     }
     throw new Error("Erro ao buscar usuário");
+  }
+}
+
+export async function logoutService() {
+  try {
+    const refreshToken = await getRefreshToken();
+    if (!refreshToken) {
+      throw new Error("Token de refresh não encontrado");
+    }
+    const response = await apiClient(`/auth/logout`, {
+      method: "POST",
+      body: JSON.stringify({refreshToken}),
+    });
+    return response;
+  } catch (error) {
+    throw new Error("Erro ao fazer logout");
   }
 }
