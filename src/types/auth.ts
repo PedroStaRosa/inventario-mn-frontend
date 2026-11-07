@@ -1,17 +1,15 @@
 export interface LoginResponse {
-    token: string;
-    refreshToken: string;
-    user: {
-      id: string;
-      name: string;
-      email: string;
-    };
-  }
+  id: string;
+  name: string;
+  email: string;
+  token: string;
+  refreshToken: string;
+}
 
-  export interface UserResponse {
-    id: string;
-    name: string;
-    email: string;
-    createdAt: Date;
-    updatedAt: Date;
-  }
+export interface UserResponse {
+  id: string;
+  name: string;
+  email: string;
+  createdAt: string;
+  updatedAt: string;
+}
