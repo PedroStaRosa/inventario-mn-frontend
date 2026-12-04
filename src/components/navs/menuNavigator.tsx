@@ -2,6 +2,7 @@
 
 import logoIcon from "@/assets/Globo_Mundo_Novo.png";
 import {
+  CircleDollarSign,
   CircleQuestionMark,
   ClipboardList,
   HomeIcon,
@@ -40,6 +41,11 @@ const menuItems = [
     label: "Produtos",
     href: "/dashboard/products",
     icon: <Package />,
+  },
+  {
+    label: "Financeiro",
+    href: "/dashboard/financial",
+    icon: <CircleDollarSign />,
   },
 ];
 
