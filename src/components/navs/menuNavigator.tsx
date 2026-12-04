@@ -2,13 +2,11 @@
 
 import logoIcon from "@/assets/Globo_Mundo_Novo.png";
 import {
-  BoxIcon,
   CircleQuestionMark,
   ClipboardList,
   HomeIcon,
   MenuIcon,
   Package,
-  SettingsIcon,
 } from "lucide-react";
 import Link from "next/link";
 import LogoutButton from "../logoutButton";
@@ -25,6 +23,7 @@ import {
 } from "../ui/sheet";
 import { useState } from "react";
 import Image from "next/image";
+import SessionTimer from "../sessionTimer";
 
 const menuItems = [
   {
@@ -46,9 +45,11 @@ const menuItems = [
 
 interface MenuItemProps {
   companyName: string;
+  sessionTime: number;
 }
 
-export default function MenuNavigator({ companyName }: MenuItemProps) {
+export default function MenuNavigator({ companyName, sessionTime }: MenuItemProps) {
+
   const pathname = usePathname();
   const isActive = (href: string) => pathname === href;
 
@@ -62,6 +63,7 @@ export default function MenuNavigator({ companyName }: MenuItemProps) {
           <div>
             <h1 className="text-xl font-bold">{companyName}</h1>
             <p className="text-xs text-gray-500">Gestão de Inventário</p>
+            <SessionTimer sessionTime={sessionTime} />
           </div>
         </div>
         <Separator className="bg-gray-300" />
