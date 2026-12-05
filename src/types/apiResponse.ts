@@ -79,3 +79,29 @@ export interface SuggestInventoryResponse {
   products: Product[];
   total: number;
 }
+
+export interface DailyFinancesResponse {
+  id: string;
+  userId: string;
+  dailyDate: string;
+  amountToPay: string;
+  createdAt: string;
+  updatedAt: string;
+  removedAt: string | null;
+  receiptMethodItems: ReceiptMethodItem[];
+
+}
+
+export interface ReceiptMethodItem {
+  id: string;
+  receiptMethodId: string;
+  dailyFinanceId: string;
+  amountToReceive: string;
+  createdAt: string;
+  updatedAt: string;
+  removedAt: string | null;
+  receiptMethod: {
+    id: string;
+    name: string;
+  }
+}
